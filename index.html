@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a7d8ff">
+  <title>Princess Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #a7d8ff;
+      --sky-bottom: #e6f6ff;
+      --deep-sky: #1b4965;
+      --mid-sky: #3a6f91;
+      --princess-blue: #6ebfff;
+      --princess-blue-strong: #44a4ef;
+      --soft-white: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --page2-top: #537ca8;
+      --page2-bottom: #183652;
+      --romantic-top: #101d35;
+      --romantic-bottom: #4f1f36;
+      --danger-red: #8b0000;
+      --danger-red-bright: #b20f1f;
+      --text-light: #f7fbff;
+      --shadow-soft: 0 20px 60px rgba(19, 72, 112, 0.18);
+      --shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.25);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --transition: 260ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-light);
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    .experience {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 700ms ease, transform 700ms ease, visibility 0s linear 700ms;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .screen::before,
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .page-1 {
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+    }
+
+    .page-1::before {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.8;
+    }
+
+    .page-1::after,
+    .page-2::after,
+    .page-4::after {
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.8) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 35% 70%, rgba(255, 255, 255, 0.6) 0 1.6px, transparent 2.2px),
+        radial-gradient(circle at 65% 25%, rgba(255, 255, 255, 0.75) 0 1.8px, transparent 2.4px),
+        radial-gradient(circle at 80% 55%, rgba(255, 255, 255, 0.65) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 92% 18%, rgba(255, 255, 255, 0.55) 0 1.4px, transparent 2px),
+        radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.55) 0 1.3px, transparent 1.9px);
+      animation: sparkleDrift 10s linear infinite;
+      opacity: 0.7;
+    }
+
+    .page-2 {
+      background:
+        linear-gradient(180deg, rgba(5, 15, 34, 0.18), rgba(3, 8, 20, 0.36)),
+        linear-gradient(180deg, var(--page2-top), var(--page2-bottom));
+    }
+
+    .page-4 {
+      background:
+        radial-gradient(circle at top, rgba(255, 192, 203, 0.08), transparent 30%),
+        linear-gradient(180deg, var(--romantic-top), var(--romantic-bottom));
+    }
+
+    .page-3 {
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, #163557, #346b96 45%, #6f95b9);
+    }
+
+    .ambient,
+    .ambient::before,
+    .ambient::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ambient {
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      width: clamp(120px, 20vw, 220px);
+      height: clamp(46px, 8vw, 86px);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+      filter: blur(1px);
+      box-shadow:
+        30px -18px 0 8px rgba(255, 255, 255, 0.62),
+        72px -8px 0 4px rgba(255, 255, 255, 0.52),
+        90px 8px 0 0 rgba(255, 255, 255, 0.45);
+      animation: floatCloud linear infinite;
+    }
+
+    .cloud.c1 { top: 14%; left: -24%; animation-duration: 31s; }
+    .cloud.c2 { top: 26%; left: -30%; transform: scale(0.82); animation-duration: 38s; animation-delay: -8s; }
+    .cloud.c3 { top: 68%; left: -26%; transform: scale(0.95); animation-duration: 35s; animation-delay: -16s; }
+
+    .particle-field span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.88), rgba(255,255,255,0));
+      animation: particleFloat linear infinite;
+      opacity: 0.7;
+    }
+
+    .particle-field span:nth-child(1) { top: 14%; left: 18%; animation-duration: 9s; }
+    .particle-field span:nth-child(2) { top: 33%; left: 82%; animation-duration: 11s; animation-delay: -2s; }
+    .particle-field span:nth-child(3) { top: 70%; left: 24%; animation-duration: 12s; animation-delay: -5s; }
+    .particle-field span:nth-child(4) { top: 82%; left: 71%; animation-duration: 10s; animation-delay: -4s; }
+    .particle-field span:nth-child(5) { top: 52%; left: 50%; animation-duration: 13s; animation-delay: -6s; }
+    .particle-field span:nth-child(6) { top: 22%; left: 58%; animation-duration: 8s; animation-delay: -1s; }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 520px);
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.47), rgba(255,255,255,0.2));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      animation: floatCard 4.8s ease-in-out infinite;
+    }
+
+    .card.shake {
+      animation: cardShake 560ms ease;
+    }
+
+    .title {
+      margin: 0 0 12px;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.05;
+      color: var(--deep-sky);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 28ch;
+      color: var(--mid-sky);
+      font-size: clamp(0.98rem, 2.7vw, 1.08rem);
+      line-height: 1.7;
+    }
+
+    .button-row {
+      display: grid;
+      gap: 14px;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), filter var(--transition);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-human {
+      color: var(--deep-sky);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(91, 159, 206, 0.45);
+      box-shadow: 0 12px 24px rgba(52, 99, 135, 0.08);
+    }
+
+    .btn-human:hover,
+    .btn-human:focus-visible {
+      box-shadow: 0 16px 24px rgba(52, 99, 135, 0.12);
+    }
+
+    .btn-princess {
+      color: #fff;
+      background: linear-gradient(135deg, var(--princess-blue), var(--princess-blue-strong));
+      box-shadow: 0 14px 30px rgba(68, 164, 239, 0.26);
+    }
+
+    .btn-princess:hover,
+    .btn-princess:focus-visible,
+    .btn-princess.glow {
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.2), 0 16px 36px rgba(68, 164, 239, 0.42);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .feedback {
+      min-height: 68px;
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--deep-sky);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+
+    .feedback.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feedback.success {
+      color: #155b7d;
+    }
+
+    .feedback.error {
+      color: #9b1c36;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 760px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .page-wrap h2,
+    .panel h2,
+    .panel h3 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      line-height: 1.1;
+    }
+
+    .page-wrap h2 {
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+    }
+
+    .glow-text {
+      color: #eef7ff;
+      text-shadow: 0 0 18px rgba(255,255,255,0.25);
+    }
+
+    .helper-text {
+      margin: 0;
+      max-width: 32ch;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.7;
+      font-size: clamp(0.98rem, 2.6vw, 1.05rem);
+    }
+
+    .heart-area {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: min(42vh, 360px);
+      width: 100%;
+    }
+
+    .heart {
+      position: relative;
+      width: min(300px, 58vw);
+      aspect-ratio: 1;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #710000, #b11226);
+      border-radius: 18%;
+      box-shadow: 0 24px 55px rgba(69, 0, 0, 0.42);
+      animation: heartBeat 1.25s ease-in-out infinite;
+      transition: transform 250ms ease, filter 250ms ease, opacity 450ms ease;
+      cursor: pointer;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -50%;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 50%;
+    }
+
+    .heart:hover {
+      filter: brightness(1.12);
+    }
+
+    .heart.blast {
+      animation: none;
+      transform: rotate(-45deg) scale(1.28);
+      filter: brightness(1.18);
+    }
+
+    .heart.fade {
+      opacity: 0;
+      transform: rotate(-45deg) scale(0.6);
+    }
+
+    .counter {
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      color: rgba(255,255,255,0.98);
+      font-weight: 600;
+      min-height: 28px;
+    }
+
+    .counter.pop {
+      animation: counterPop 260ms ease;
+    }
+
+    .love-letter {
+      width: min(100%, 620px);
+      padding: clamp(22px, 4vw, 32px);
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.09));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-strong);
+      opacity: 0;
+      transform: translateY(22px);
+      pointer-events: none;
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .love-letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .love-letter h3 {
+      margin-bottom: 14px;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      color: #fff;
+    }
+
+    .love-letter p {
+      margin: 0;
+      color: rgba(255,255,255,0.94);
+      line-height: 1.9;
+      font-size: clamp(0.98rem, 2.6vw, 1.05rem);
+    }
+
+    .btn-next-red {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #c91f38, #90152b);
+      color: #fff;
+      box-shadow: 0 16px 32px rgba(118, 0, 18, 0.33);
+    }
+
+    .btn-next-red:hover,
+    .btn-next-red:focus-visible {
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.12), 0 20px 40px rgba(118, 0, 18, 0.42);
+    }
+
+    .burst {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 205, 205, 0.95);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .burst.active {
+      animation: burstOut 800ms ease forwards;
+    }
+
+    .panel {
+      width: min(100%, 720px);
+      padding: clamp(24px, 4vw, 36px);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-strong);
+      text-align: center;
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .panel.hidden {
+      display: none;
+    }
+
+    .hint-date {
+      margin: 14px 0 20px;
+      color: rgba(255,255,255,0.95);
+      font-size: clamp(1.1rem, 3vw, 1.25rem);
+      letter-spacing: 0.04em;
+    }
+
+    .input-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .code-input {
+      width: min(120px, 100%);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.88);
+      color: #163557;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+
+    .code-input:focus {
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.15);
+    }
+
+    .inline-feedback {
+      min-height: 28px;
+      margin-top: 14px;
+      color: #fff4f4;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .choice-btn {
+      min-height: 58px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 600;
+      padding: 14px 18px;
+      box-shadow: 0 14px 28px rgba(5, 12, 34, 0.14);
+    }
+
+    .choice-btn:hover,
+    .choice-btn:focus-visible {
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 18px 34px rgba(5, 12, 34, 0.2);
+    }
+
+    .fake-error {
+      display: none;
+      margin-top: 24px;
+      color: #fff;
+      animation: fadeRise 350ms ease;
+    }
+
+    .fake-error.visible {
+      display: block;
+    }
+
+    .fake-error strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+    }
+
+    .message-stage {
+      display: none;
+      margin-top: 8px;
+      animation: fadeRise 500ms ease;
+    }
+
+    .message-stage.visible {
+      display: block;
+    }
+
+    .type-name {
+      display: block;
+      margin-bottom: 14px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      letter-spacing: 0.08em;
+    }
+
+    .typewriter {
+      min-height: 270px;
+      text-align: left;
+      white-space: pre-line;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.96);
+      font-size: clamp(0.97rem, 2.5vw, 1.05rem);
+      border-left: 2px solid rgba(255,255,255,0.55);
+      padding-left: 16px;
+    }
+
+    .battle-cta {
+      display: none;
+      margin-top: 24px;
+      animation: fadeRise 450ms ease;
+    }
+
+    .battle-cta.visible {
+      display: block;
+    }
+
+    .battle-cta small {
+      display: block;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .board-wrap {
+      width: min(100%, 620px);
+      display: grid;
+      gap: 18px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .board-wrap h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      margin: 0;
+    }
+
+    .board-wrap p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .status {
+      min-height: 26px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: min(100%, 360px);
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .cell {
+      aspect-ratio: 1;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .cell:hover,
+    .cell:focus-visible {
+      background: rgba(255,255,255,0.16);
+      transform: scale(1.03);
+      outline: none;
+    }
+
+    .cell:disabled {
+      cursor: default;
+    }
+
+    .winner-panel {
+      display: none;
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      animation: fadeRise 500ms ease;
+    }
+
+    .winner-panel.visible {
+      display: block;
+    }
+
+    .winner-panel strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+    }
+
+    .screen-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+      z-index: 4;
+    }
+
+    .screen-flash.active {
+      opacity: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -10%;
+      width: 10px;
+      height: 18px;
+      border-radius: 4px;
+      opacity: 0;
+      animation: confettiFall 1.8s ease forwards;
+    }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(145vw); }
+    }
+
+    @keyframes sparkleDrift {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(-12px); opacity: 0.95; }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px); }
+      30% { transform: translateX(9px); }
+      45% { transform: translateX(-7px); }
+      60% { transform: translateX(5px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    @keyframes particleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-18px) scale(1.25); opacity: 0.95; }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      14% { transform: rotate(-45deg) scale(1.08); }
+      30% { transform: rotate(-45deg) scale(1); }
+      42% { transform: rotate(-45deg) scale(1.12); }
+      70% { transform: rotate(-45deg) scale(1); }
+    }
+
+    @keyframes counterPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+          scale(1.4);
+      }
+    }
+
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(680deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .screen {
+        padding: 16px;
+      }
+
+      .card,
+      .panel,
+      .love-letter {
+        border-radius: 22px;
+      }
+
+      .heart {
+        width: min(220px, 62vw);
+      }
+
+      .typewriter {
+        min-height: 320px;
+      }
+
+      .board {
+        width: min(100%, 320px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="experience">
+    <div class="screen-flash" id="flash"></div>
+
+    <section class="screen page-1 active" id="page1" aria-label="Princess verification screen">
+      <div class="ambient">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+
+      <div class="card" id="verifyCard">
+        <h1 class="title">Verify Your Identity</h1>
+        <p class="subtitle">Before entering, please confirm who you really are…</p>
+
+        <div class="button-row">
+          <button class="btn btn-human" id="humanBtn" type="button">I am a human</button>
+          <button class="btn btn-princess" id="princessBtn" type="button">I am a princess</button>
+        </div>
+
+        <div class="feedback" id="verifyFeedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="screen page-2" id="page2" aria-label="Heart unlock scene">
+      <div class="ambient particle-field" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="page-wrap">
+        <h2 class="glow-text">Click the heart 30 times to unlock something special 💌</h2>
+        <div class="heart-area">
+          <button class="heart" id="heartBtn" type="button" aria-label="Tap the heart to unlock"></button>
+          <div class="burst" id="burst1"></div>
+          <div class="burst" id="burst2"></div>
+          <div class="burst" id="burst3"></div>
+          <div class="burst" id="burst4"></div>
+          <div class="burst" id="burst5"></div>
+          <div class="burst" id="burst6"></div>
+        </div>
+        <div class="counter" id="heartCounter">0 / 30</div>
+
+        <div class="love-letter" id="loveLetter">
+          <h3>Heyaa!! I made this for you 💓</h3>
+          <p>
+            You are my cutie 😚 so this is a cute surprise for you!!<br>
+            And sorry if I did anything wrong 💔<br>
+            You can tell me what I did…<br>
+            Because only then I can promise I won’t repeat it 😔<br>
+            And I hope you will also accept your mistakes and say sorry too 🙃<br>
+            Alright… go ahead!!!
+          </p>
+          <button class="btn btn-next-red" id="toPage3Btn" type="button">Next ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen page-3" id="page3" aria-label="Secret code and message">
+      <div class="page-wrap">
+        <div class="panel" id="codePanel">
+          <h2 class="glow-text">Enter the Secret Code</h2>
+          <p class="helper-text">Hint: The date when we held each other’s hand for the first time…</p>
+          <div class="hint-date">__ September</div>
+          <div class="input-row">
+            <input class="code-input" id="codeInput" type="text" inputmode="numeric" maxlength="2" placeholder="19" aria-label="Enter two digit code">
+            <button class="btn btn-princess" id="unlockBtn" type="button">Unlock</button>
+          </div>
+          <div class="inline-feedback" id="codeFeedback" aria-live="polite"></div>
+        </div>
+
+        <div class="panel hidden" id="choicePanel">
+          <h2 class="glow-text">So… what do you choose?</h2>
+          <div class="choice-grid">
+            <button class="choice-btn" id="stayBtn" type="button">💞 Stay with me</button>
+            <button class="choice-btn" id="endBtn" type="button">💔 Let’s end this 3 years of chaos</button>
+          </div>
+
+          <div class="fake-error" id="fakeError">
+            <strong>NOOOOOOOO 😭</strong>
+            <p>Wrong choice detected. You’re way too important to lose.</p>
+            <button class="btn btn-princess" id="chooseStayBtn" type="button">👉 Okay fine… I choose Stay With Me</button>
+          </div>
+
+          <div class="message-stage" id="messageStage">
+            <span class="type-name">ROSHNIIII</span>
+            <div class="typewriter" id="typewriter"></div>
+
+            <div class="battle-cta" id="battleCta">
+              <small>(Battle of who loves more 😉)</small>
+              <button class="btn btn-next-red" id="toPage4Btn" type="button">👉 Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen page-4" id="page4" aria-label="Tic tac toe final battle">
+      <div class="ambient particle-field" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="confetti" id="confetti"></div>
+
+      <div class="board-wrap">
+        <h2 class="glow-text">Final Battle Begins ⚔</h2>
+        <p>Let’s see who wins…</p>
+        <p>She = ❌ &nbsp;|&nbsp; You = ⭕</p>
+        <div class="status" id="gameStatus">Make your move, princess.</div>
+
+        <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+          <button class="cell" type="button" data-index="0"></button>
+          <button class="cell" type="button" data-index="1"></button>
+          <button class="cell" type="button" data-index="2"></button>
+          <button class="cell" type="button" data-index="3"></button>
+          <button class="cell" type="button" data-index="4"></button>
+          <button class="cell" type="button" data-index="5"></button>
+          <button class="cell" type="button" data-index="6"></button>
+          <button class="cell" type="button" data-index="7"></button>
+          <button class="cell" type="button" data-index="8"></button>
+        </div>
+
+        <div class="winner-panel" id="winnerPanel">
+          <strong id="winnerTitle"></strong>
+          <p id="winnerText"></p>
+          <button class="btn btn-princess" id="winnerBtn" type="button"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const screens = {
+      page1: document.getElementById("page1"),
+      page2: document.getElementById("page2"),
+      page3: document.getElementById("page3"),
+      page4: document.getElementById("page4")
+    };
+
+    const verifyCard = document.getElementById("verifyCard");
+    const verifyFeedback = document.getElementById("verifyFeedback");
+    const humanBtn = document.getElementById("humanBtn");
+    const princessBtn = document.getElementById("princessBtn");
+
+    const heartBtn = document.getElementById("heartBtn");
+    const heartCounter = document.getElementById("heartCounter");
+    const loveLetter = document.getElementById("loveLetter");
+    const burstEls = Array.from(document.querySelectorAll(".burst"));
+    const toPage3Btn = document.getElementById("toPage3Btn");
+
+    const codePanel = document.getElementById("codePanel");
+    const choicePanel = document.getElementById("choicePanel");
+    const codeInput = document.getElementById("codeInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const codeFeedback = document.getElementById("codeFeedback");
+    const endBtn = document.getElementById("endBtn");
+    const stayBtn = document.getElementById("stayBtn");
+    const chooseStayBtn = document.getElementById("chooseStayBtn");
+    const fakeError = document.getElementById("fakeError");
+    const messageStage = document.getElementById("messageStage");
+    const typewriter = document.getElementById("typewriter");
+    const battleCta = document.getElementById("battleCta");
+    const toPage4Btn = document.getElementById("toPage4Btn");
+
+    const board = document.getElementById("board");
+    const cells = Array.from(document.querySelectorAll(".cell"));
+    const gameStatus = document.getElementById("gameStatus");
+    const winnerPanel = document.getElementById("winnerPanel");
+    const winnerTitle = document.getElementById("winnerTitle");
+    const winnerText = document.getElementById("winnerText");
+    const winnerBtn = document.getElementById("winnerBtn");
+    const confetti = document.getElementById("confetti");
+    const flash = document.getElementById("flash");
+
+    let heartClicks = 0;
+    let heartUnlocked = false;
+    let typingStarted = false;
+    let currentRound = 1;
+    let boardState = Array(9).fill("");
+    let boardLocked = false;
+
+    const typewriterMessage = [
+      "You know what…",
+      "You are a part of my life now.",
+      "And when you don’t talk to me…",
+      "It feels like something important is missing. 🙃",
+      "Maybe I act immature sometimes…",
+      "But I’m learning.",
+      "I never wanted to hurt you.",
+      "If I did, tell me. I’ll fix it.",
+      "If you want to talk…",
+      "Just send me a simple “hii” on WhatsApp.",
+      "I’ll be waiting. 💓",
+      "And no matter what…",
+      "Thank you for being there when I needed you the most."
+    ].join("\n");
+
+    const winningCombos = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6]
+    ];
+
+    function showScreen(targetId) {
+      Object.entries(screens).forEach(([id, screen]) => {
+        screen.classList.toggle("active", id === targetId);
+      });
+    }
+
+    function showVerifyFeedback(message, type) {
+      verifyFeedback.innerHTML = message;
+      verifyFeedback.className = `feedback visible ${type}`;
+    }
+
+    humanBtn.addEventListener("click", () => {
+      verifyCard.classList.remove("shake");
+      void verifyCard.offsetWidth;
+      verifyCard.classList.add("shake");
+      showVerifyFeedback("❌ <strong>Access Denied</strong><br>No… you are clearly a princess.<br>Please choose the correct option.", "error");
+    });
+
+    princessBtn.addEventListener("click", () => {
+      princessBtn.classList.add("glow");
+      showVerifyFeedback("✔ <strong>Identity Confirmed</strong><br>Welcome, Your Highness.", "success");
+
+      setTimeout(() => {
+        showScreen("page2");
+      }, 1500);
+    });
+
+    function updateCounter() {
+      heartCounter.textContent = `${heartClicks} / 30`;
+      heartCounter.classList.remove("pop");
+      void heartCounter.offsetWidth;
+      heartCounter.classList.add("pop");
+    }
+
+    function triggerBurst() {
+      const positions = [
+        ["-170px", "-90px"],
+        ["170px", "-80px"],
+        ["-180px", "90px"],
+        ["180px", "100px"],
+        ["0px", "-190px"],
+        ["0px", "190px"]
+      ];
+
+      burstEls.forEach((burst, index) => {
+        burst.style.setProperty("--x", positions[index][0]);
+        burst.style.setProperty("--y", positions[index][1]);
+        burst.classList.remove("active");
+        void burst.offsetWidth;
+        burst.classList.add("active");
+      });
+    }
+
+    heartBtn.addEventListener("click", () => {
+      if (heartUnlocked) return;
+
+      heartClicks += 1;
+      updateCounter();
+
+      if (heartClicks >= 30) {
+        heartUnlocked = true;
+        heartBtn.classList.add("blast");
+        flash.classList.add("active");
+
+        setTimeout(() => flash.classList.remove("active"), 180);
+        setTimeout(triggerBurst, 120);
+        setTimeout(() => heartBtn.classList.add("fade"), 250);
+        setTimeout(() => loveLetter.classList.add("visible"), 700);
+      }
+    });
+
+    toPage3Btn.addEventListener("click", () => {
+      showScreen("page3");
+      setTimeout(() => codeInput.focus(), 500);
+    });
+
+    unlockBtn.addEventListener("click", tryUnlockCode);
+    codeInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        tryUnlockCode();
+      }
+    });
+
+    codeInput.addEventListener("input", () => {
+      codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 2);
+    });
+
+    function tryUnlockCode() {
+      if (codeInput.value === "19") {
+        codeFeedback.textContent = "Code accepted ✨";
+        setTimeout(() => {
+          codePanel.classList.add("hidden");
+          choicePanel.classList.remove("hidden");
+        }, 420);
+      } else {
+        codeFeedback.textContent = "Hmm… not quite. Think again, princess.";
+      }
+    }
+
+    endBtn.addEventListener("click", () => {
+      fakeError.classList.add("visible");
+    });
+
+    stayBtn.addEventListener("click", startMessageFlow);
+    chooseStayBtn.addEventListener("click", startMessageFlow);
+
+    function startMessageFlow() {
+      fakeError.classList.remove("visible");
+      messageStage.classList.add("visible");
+
+      if (typingStarted) return;
+      typingStarted = true;
+
+      document.body.style.background = "#09111f";
+      let index = 0;
+
+      function typeNext() {
+        if (index <= typewriterMessage.length) {
+          typewriter.textContent = typewriterMessage.slice(0, index);
+          index += 1;
+          setTimeout(typeNext, index % 4 === 0 ? 45 : 24);
+        } else {
+          battleCta.classList.add("visible");
+        }
+      }
+
+      typeNext();
+    }
+
+    toPage4Btn.addEventListener("click", () => {
+      showScreen("page4");
+      resetBoard();
+    });
+
+    function resetBoard() {
+      boardState = Array(9).fill("");
+      boardLocked = false;
+      cells.forEach((cell) => {
+        cell.textContent = "";
+        cell.disabled = false;
+      });
+      winnerPanel.classList.remove("visible");
+      gameStatus.textContent = "Make your move, princess.";
+    }
+
+    function getEmptyIndices(state) {
+      return state.map((value, index) => value === "" ? index : -1).filter((index) => index !== -1);
+    }
+
+    function getWinningMove(state, symbol) {
+      for (const combo of winningCombos) {
+        const values = combo.map((index) => state[index]);
+        const symbolCount = values.filter((value) => value === symbol).length;
+        const emptyIndex = combo.find((index) => state[index] === "");
+        if (symbolCount === 2 && emptyIndex !== undefined) {
+          return emptyIndex;
+        }
+      }
+      return null;
+    }
+
+    function evaluateWinner(state, symbol) {
+      return winningCombos.some((combo) => combo.every((index) => state[index] === symbol));
+    }
+
+    function chooseOMove() {
+      const winForX = getWinningMove(boardState, "X");
+      if (winForX !== null) return winForX;
+
+      if (boardState[4] === "") return 4;
+
+      const preferred = [0, 2, 6, 8, 1, 3, 5, 7];
+      return preferred.find((index) => boardState[index] === "") ?? null;
+    }
+
+    function finishRound() {
+      boardLocked = true;
+      cells.forEach((cell) => { cell.disabled = true; });
+
+      createConfetti();
+
+      if (currentRound === 1) {
+        winnerTitle.textContent = "You are the winner…";
+        winnerText.textContent = "And I lost again 😭";
+        winnerBtn.textContent = "👉 Play Again";
+      } else {
+        winnerTitle.textContent = "Bas hogaya…";
+        winnerText.textContent = "Aur kitna jeetogi? 😭 Jaao… msg karo mujhe 😚";
+        winnerBtn.textContent = "👉 Fine… I’ll text you";
+      }
+
+      winnerPanel.classList.add("visible");
+      gameStatus.textContent = "Of course you won.";
+    }
+
+    function createConfetti() {
+      confetti.innerHTML = "";
+      const colors = ["#ffd166", "#ef476f", "#06d6a0", "#9bf6ff", "#ffffff", "#f7aef8"];
+
+      for (let i = 0; i < 26; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.transform = `translateY(0) rotate(${Math.random() * 120}deg)`;
+        confetti.appendChild(piece);
+      }
+    }
+
+    cells.forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const index = Number(cell.dataset.index);
+        if (boardLocked || boardState[index] !== "") return;
+
+        boardState[index] = "X";
+        cell.textContent = "X";
+        cell.disabled = true;
+        gameStatus.textContent = "Thinking...";
+
+        if (evaluateWinner(boardState, "X")) {
+          setTimeout(finishRound, 250);
+          return;
+        }
+
+        const emptyIndices = getEmptyIndices(boardState);
+        if (emptyIndices.length === 0) {
+          setTimeout(finishRound, 250);
+          return;
+        }
+
+        boardLocked = true;
+        setTimeout(() => {
+          const move = chooseOMove();
+          if (move !== null) {
+            boardState[move] = "O";
+            cells[move].textContent = "O";
+            cells[move].disabled = true;
+          }
+
+          boardLocked = false;
+          gameStatus.textContent = "Your turn again.";
+
+          if (evaluateWinner(boardState, "X")) {
+            finishRound();
+            return;
+          }
+
+          const remaining = getEmptyIndices(boardState);
+          if (remaining.length === 0 || evaluateWinner(boardState, "O")) {
+            const forcedMove = getWinningMove(boardState, "X");
+            if (forcedMove !== null) {
+              boardState[forcedMove] = "X";
+              cells[forcedMove].textContent = "X";
+              cells[forcedMove].disabled = true;
+            }
+            finishRound();
+          }
+        }, 420);
+      });
+    });
+
+    winnerBtn.addEventListener("click", () => {
+      if (currentRound === 1) {
+        currentRound = 2;
+        resetBoard();
+      } else {
+        winnerTitle.textContent = "Message unlocked 💌";
+        winnerText.textContent = "Now the last move is yours.";
+        winnerBtn.textContent = "✨";
+        winnerBtn.disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
